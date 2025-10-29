@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diagnostics Web Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    h1 { margin-bottom: 12px; }
+    .status { display:flex; align-items:center; padding:8px; border:1px solid #ddd; border-radius:6px; margin-bottom:8px; }
+    .dot { width:18px; height:18px; border-radius:50%; margin-right:12px; flex:0 0 auto; }
+    .name { font-weight:600; margin-right:12px; }
+    .message { color:#333; }
+    .values { font-size:0.9em; color:#666; margin-top:4px; }
+    #info { margin-bottom:10px; color:#555 }
+  </style>
+</head>
+<body>
+  <h1>Diagnostics Dashboard (Web)</h1>
+  <div id="info">Connecting to rosbridge at <code id="wsaddr">ws://&lt;host&gt;:9090</code></div>
+  <div id="container"></div>
+
+  <!-- Try local vendor copy first (for offline use), then fall back to CDN -->
+  <script src="vendor/roslib.min.js"></script>
+  <!-- roslibjs (served from Robot Web Tools CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/roslib@latest/build/roslib.min.js"></script>  <!-- Chart.js for history plot -->
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <div style="margin-top:16px">
+    <canvas id="historyChart" height="120"></canvas>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

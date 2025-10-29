@@ -1,0 +1,23 @@
+aggregator_node:
+  ros__parameters:
+    analyzers:
+      imu:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: IMU
+        contains: ['imu']
+      lidar:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: Lidar
+        contains: ['lidar']
+      motor_left:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: MotorLeft
+        contains: ['motor_left']
+      motor_right:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: MotorRight
+        contains: ['motor_right']
+      Network:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: Network
+        contains: ['Network']
